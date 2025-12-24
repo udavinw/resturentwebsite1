@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | ARCADIA Cafe & Restaurant</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37',
+                        primaryDark: '#B5952F',
+                        secondary: '#0a0a0a',
+                        surface: '#121212',
+                        accent: '#F9F9F7',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slow-zoom': 'slowZoom 20s linear infinite alternate',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slowZoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply font-sans text-gray-200 bg-secondary antialiased overflow-x-hidden selection:bg-primary selection:text-secondary;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                @apply font-serif;
+            }
+        }
+        @layer utilities {
+            .glass-nav {
+                background: rgba(10, 10, 10, 0.8);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .glass-card {
+                background: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-secondary text-gray-200 font-sans antialiased">
+
+    <!-- Navbar -->
+    <div id="navbar-placeholder" class="fixed top-0 w-full z-50 transition-all duration-300"></div>
+
+    <!-- Header -->
+    <div class="relative h-[60vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-secondary/50 z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-transparent z-10"></div>
+            <img src="assets/images/galery hero.webp"
+                class="w-full h-full object-cover animate-slow-zoom">
+        </div>
+        <div class="relative z-10 text-center max-w-7xl mx-auto px-4 animate-fade-in-up">
+            <h1 class="text-6xl md:text-8xl font-serif font-bold text-white mb-6 tracking-tight">Gallery</h1>
+            <p class="text-primary text-xl md:text-2xl font-serif italic tracking-wide">A glimpse into our world</p>
+        </div>
+    </div>
+
+    <!-- Gallery Grid -->
+    <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 1 -->
+            <div class="group relative aspect-square overflow-hidden rounded-sm cursor-pointer animate-on-scroll">
+                <img src="assets/images/galery 1.webp"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition duration-1000 ease-out opacity-90 group-hover:opacity-100">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                    <div
+                        class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-white font-serif text-3xl italic block mb-2">Atmosphere</span>
+                        <div class="w-12 h-[1px] bg-primary mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="group relative aspect-square overflow-hidden rounded-sm cursor-pointer animate-on-scroll"
+                style="transition-delay: 50ms;">
+                <img src="assets/images/galery 2.webp"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition duration-1000 ease-out opacity-90 group-hover:opacity-100">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                    <div
+                        class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-white font-serif text-3xl italic block mb-2">Hapeness</span>
+                        <div class="w-12 h-[1px] bg-primary mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="group relative aspect-square overflow-hidden rounded-sm cursor-pointer animate-on-scroll"
+                style="transition-delay: 100ms;">
+                <img src="assets/images/galery 3.webp"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition duration-1000 ease-out opacity-90 group-hover:opacity-100">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                    <div
+                        class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-white font-serif text-3xl italic block mb-2">Hapiness</span>
+                        <div class="w-12 h-[1px] bg-primary mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="group relative aspect-square overflow-hidden rounded-sm cursor-pointer animate-on-scroll"
+                style="transition-delay: 150ms;">
+                <img src="assets/images/galery 4.webp"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition duration-1000 ease-out opacity-90 group-hover:opacity-100">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                    <div
+                        class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-white font-serif text-3xl italic block mb-2">Restaurant Opening Day</span>
+                        <div class="w-12 h-[1px] bg-primary mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="group relative aspect-square overflow-hidden rounded-sm cursor-pointer animate-on-scroll"
+                style="transition-delay: 200ms;">
+                <img src="assets/images/galery 5.webp"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition duration-1000 ease-out opacity-90 group-hover:opacity-100">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                    <div
+                        class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-white font-serif text-3xl italic block mb-2">Interior</span>
+                        <div class="w-12 h-[1px] bg-primary mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="group relative aspect-square overflow-hidden rounded-sm cursor-pointer animate-on-scroll"
+                style="transition-delay: 250ms;">
+                <img src="assets/images/galery 6.webp"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition duration-1000 ease-out opacity-90 group-hover:opacity-100">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                    <div
+                        class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-white font-serif text-3xl italic block mb-2">Dining</span>
+                        <div class="w-12 h-[1px] bg-primary mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="group relative aspect-square overflow-hidden rounded-sm cursor-pointer animate-on-scroll"
+                style="transition-delay: 250ms;">
+                <img src="assets/images/galery 7.webp"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition duration-1000 ease-out opacity-90 group-hover:opacity-100">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                    <div
+                        class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-white font-serif text-3xl italic block mb-2">Food</span>
+                        <div class="w-12 h-[1px] bg-primary mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="group relative aspect-square overflow-hidden rounded-sm cursor-pointer animate-on-scroll"
+                style="transition-delay: 250ms;">
+                <img src="assets/images/galery 8.webp"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition duration-1000 ease-out opacity-90 group-hover:opacity-100">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                    <div
+                        class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-white font-serif text-3xl italic block mb-2">Food</span>
+                        <div class="w-12 h-[1px] bg-primary mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="group relative aspect-square overflow-hidden rounded-sm cursor-pointer animate-on-scroll"
+                style="transition-delay: 250ms;">
+                <img src="assets/images/galery 9.webp"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition duration-1000 ease-out opacity-90 group-hover:opacity-100">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                    <div
+                        class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-white font-serif text-3xl italic block mb-2">Food</span>
+                        <div class="w-12 h-[1px] bg-primary mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="group relative aspect-square overflow-hidden rounded-sm cursor-pointer animate-on-scroll"
+                style="transition-delay: 250ms;">
+                <img src="assets/images/galery 10.webp"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition duration-1000 ease-out opacity-90 group-hover:opacity-100">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                    <div
+                        class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-white font-serif text-3xl italic block mb-2">Food</span>
+                        <div class="w-12 h-[1px] bg-primary mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+    <script src="./src/js/main.js"></script>
+</body>
+
+</html>

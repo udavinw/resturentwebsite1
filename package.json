@@ -1,0 +1,17 @@
+{
+  "name": "arcadia-cafe",
+  "version": "1.0.0",
+  "description": "Website for ARCADIA Cafe & Restaurant",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "npx tailwindcss -i ./src/css/input.css -o ./assets/css/style.css --minify",
+    "watch:css": "npx tailwindcss -i ./src/css/input.css -o ./assets/css/style.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^4.1.18"
+  }
+}

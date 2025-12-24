@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | ARCADIA Cafe & Restaurant</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37',
+                        primaryDark: '#B5952F',
+                        secondary: '#0a0a0a',
+                        surface: '#121212',
+                        accent: '#F9F9F7',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slow-zoom': 'slowZoom 20s linear infinite alternate',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slowZoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply font-sans text-gray-200 bg-secondary antialiased overflow-x-hidden selection:bg-primary selection:text-secondary;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                @apply font-serif;
+            }
+        }
+        @layer utilities {
+            .glass-nav {
+                background: rgba(10, 10, 10, 0.8);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .glass-card {
+                background: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-secondary text-gray-200 font-sans antialiased">
+
+    <!-- Navbar -->
+    <div id="navbar-placeholder" class="fixed top-0 w-full z-50 transition-all duration-300"></div>
+
+    <!-- Page Header -->
+    <div class="relative h-[60vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-secondary/50 z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-transparent z-10"></div>
+            <img src="assets/images/galery 5.webp"
+                class="w-full h-full object-cover animate-slow-zoom">
+        </div>
+        <div class="relative z-10 text-center max-w-7xl mx-auto px-4 animate-fade-in-up">
+            <h1 class="text-6xl md:text-8xl font-serif font-bold text-white mb-6 tracking-tight">Our Menu</h1>
+            <p class="text-primary text-xl md:text-2xl font-serif italic tracking-wide">Culinary excellence in every
+                dish</p>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8 min-h-screen">
+        <!-- Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12" id="menu-grid">
+            <div class="menu-item group animate-on-scroll glass-card p-4 rounded-sm hover:bg-white/5 transition-colors duration-500"
+                data-category="beverages">
+                <div class="relative aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                    <img src="assets/images/chickenBaken.webp"
+                        class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-out">
+                    <span
+                        class="absolute top-4 right-4 bg-primary text-secondary text-[10px] font-bold uppercase tracking-widest px-3 py-1">Signature</span>
+                </div>
+                <div class="px-2 pb-2">
+                    <div class="flex justify-between items-baseline mb-3">
+                        <h3 class="font-serif font-bold text-2xl text-white group-hover:text-primary transition-colors">
+                            Chicken Bacon</h3>
+                        <span class="font-serif font-bold text-lg text-primary">Rs 1500</span>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Juicy chicken patty with crispy bacon</p>
+                </div>
+            </div>
+
+            <div class="menu-item group animate-on-scroll glass-card p-4 rounded-sm hover:bg-white/5 transition-colors duration-500"
+                data-category="beverages">
+                <div class="relative aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?q=80&w=1974&auto=format&fit=crop"
+                        class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-out">
+                </div>
+                <div class="px-2 pb-2">
+                    <div class="flex justify-between items-baseline mb-3">
+                        <h3 class="font-serif font-bold text-2xl text-white group-hover:text-primary transition-colors">
+                            Chicken Burger</h3>
+                        <span class="font-serif font-bold text-lg text-primary">Rs 1200</span>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Chicken patty, lettuce, tomato, onion</p>
+                </div>
+            </div>
+
+            <div class="menu-item group animate-on-scroll glass-card p-4 rounded-sm hover:bg-white/5 transition-colors duration-500"
+                data-category="beverages">
+                <div class="relative aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                    <img src="assets/images/see food rice.webp"
+                        class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-out">
+                </div>
+                <div class="px-2 pb-2">
+                    <div class="flex justify-between items-baseline mb-3">
+                        <h3 class="font-serif font-bold text-2xl text-white group-hover:text-primary transition-colors">
+                            See Food Rice</h3>
+                        <span class="font-serif font-bold text-lg text-primary">Rs 750</span>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Rice served with see food</p>
+                </div>
+            </div>
+
+            <div class="menu-item group animate-on-scroll glass-card p-4 rounded-sm hover:bg-white/5 transition-colors duration-500"
+                data-category="mains">
+                <div class="relative aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                    <img src="assets/images/chicken koththu.webp"
+                        class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-out">
+                </div>
+                <div class="px-2 pb-2">
+                    <div class="flex justify-between items-baseline mb-3">
+                        <h3 class="font-serif font-bold text-2xl text-white group-hover:text-primary transition-colors">
+                            Chicken Koththu</h3>
+                        <span class="font-serif font-bold text-lg text-primary">Rs 1,700</span>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Chicken Koththu with gravy</p>
+                </div>
+            </div>
+
+            <div class="menu-item group animate-on-scroll glass-card p-4 rounded-sm hover:bg-white/5 transition-colors duration-500"
+                data-category="mains">
+                <div class="relative aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                    <img src="assets/images/chicken sandwich.webp"
+                        class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-out">
+                </div>
+                <div class="px-2 pb-2">
+                    <div class="flex justify-between items-baseline mb-3">
+                        <h3 class="font-serif font-bold text-2xl text-white group-hover:text-primary transition-colors">
+                            Chicken Sandwich</h3>
+                        <span class="font-serif font-bold text-lg text-primary">Rs 1,000</span>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Chicken Sandwich with chips</p>
+                </div>
+            </div>
+
+            <div class="menu-item group animate-on-scroll glass-card p-4 rounded-sm hover:bg-white/5 transition-colors duration-500"
+                data-category="rice">
+                <div class="relative aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                    <img src="assets/images/chicken spagathy.webp"
+                        class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-out">
+                </div>
+                <div class="px-2 pb-2">
+                    <div class="flex justify-between items-baseline mb-3">
+                        <h3 class="font-serif font-bold text-2xl text-white group-hover:text-primary transition-colors">
+                            Chicken Spaghetti</h3>
+                        <span class="font-serif font-bold text-lg text-primary">Rs 1,800</span>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Chicken Spaghetti with sauce</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <script src="./src/js/main.js"></script>
+</body>
+
+</html>

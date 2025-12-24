@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCADIA Cafe & Restaurant | Premium Dining</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37',
+                        primaryDark: '#B5952F',
+                        secondary: '#0a0a0a',
+                        surface: '#121212',
+                        accent: '#F9F9F7',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slow-zoom': 'slowZoom 20s linear infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slowZoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply font-sans text-gray-200 bg-secondary antialiased overflow-x-hidden selection:bg-primary selection:text-secondary;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                @apply font-serif;
+            }
+        }
+        @layer utilities {
+            .glass-nav {
+                background: rgba(10, 10, 10, 0.8);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .glass-card {
+                background: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .text-glow {
+                text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            }
+            /* Custom Scrollbar */
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #0a0a0a;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #333;
+                border-radius: 4px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #D4AF37;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div id="navbar-placeholder" class="fixed top-0 w-full z-50 transition-all duration-300"></div>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Slow Zoom -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-secondary/40 z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-transparent z-10"></div>
+            <img src="assets/images/home hero.webp"
+                alt="Arcadia Interior" class="w-full h-full object-cover animate-slow-zoom">
+        </div>
+
+        <div class="relative z-20 text-center px-4 max-w-5xl mx-auto flex flex-col items-center">
+            <p class="text-primary font-serif italic text-xl md:text-2xl mb-4 tracking-wider animate-fade-in-up"
+                style="animation-delay: 0.2s;">
+                Welcome to Arcadia
+            </p>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-serif font-bold text-white mb-8 leading-tight tracking-tight animate-fade-in-up"
+                style="animation-delay: 0.4s;">
+                Taste the <br />
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-yellow-200 to-primary text-glow">
+                    Extraordinary
+                </span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto leading-relaxed animate-fade-in-up"
+                style="animation-delay: 0.6s;">
+                Where modern elegance meets culinary perfection in the heart of Battaramulla.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 animate-fade-in-up" style="animation-delay: 0.8s;">
+                <a href="menu.html"
+                    class="group relative px-8 py-4 overflow-hidden bg-primary text-secondary font-bold uppercase tracking-widest text-sm transition-all hover:scale-105">
+                    <span class="relative z-10">Explore Menu</span>
+                    <div
+                        class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    </div>
+                </a>
+                <a href="tel:0112576797"
+                    class="group px-8 py-4 border border-white/20 bg-white/5 backdrop-blur-sm text-white font-bold uppercase tracking-widest text-sm hover:bg-white hover:text-secondary transition-all">
+                    Book a Table
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-[1px] h-16 bg-gradient-to-b from-transparent via-primary to-transparent"></div>
+        </div>
+    </header>
+
+    <!-- Highlights / Featured Menu -->
+    <section class="py-32 bg-secondary relative z-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 animate-on-scroll">
+                <div>
+                    <span class="text-primary font-bold uppercase tracking-[0.2em] text-xs">Discover Flavour</span>
+                    <h2 class="text-4xl md:text-6xl font-serif font-bold text-white mt-4">Signature Dishes</h2>
+                </div>
+                <div class="hidden md:block w-1/3 h-[1px] bg-white/10 mb-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Item 1 -->
+                <div class="group relative animate-on-scroll">
+                    <div class="aspect-[4/5] overflow-hidden rounded-sm relative">
+                        <img src="assets/images/chickenBaken.webp"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0">
+                        <div
+                            class="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-black/90 via-black/50 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h3 class="text-2xl font-serif text-white mb-2">Chicken Bacon</h3>
+                            <p class="text-primary font-bold">Rs 1500</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group relative animate-on-scroll mt-12 md:mt-0">
+                    <div class="aspect-[4/5] overflow-hidden rounded-sm relative">
+                        <img src="assets/images/buger.webp"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0">
+                        <div
+                            class="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-black/90 via-black/50 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h3 class="text-2xl font-serif text-white mb-2">Chicken Burger</h3>
+                            <p class="text-primary font-bold">Rs 1,200</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group relative animate-on-scroll mt-12 md:mt-24">
+                    <div class="aspect-[4/5] overflow-hidden rounded-sm relative">
+                        <img src="assets/images/see food rice.webp"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0">
+                        <div
+                            class="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-black/90 via-black/50 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h3 class="text-2xl font-serif text-white mb-2">Seafood Rice</h3>
+                            <p class="text-primary font-bold">Rs 1,800</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-24 animate-on-scroll">
+                <a href="menu.html"
+                    class="inline-block px-12 py-4 border border-white/20 text-white uppercase tracking-widest text-xs hover:bg-primary hover:text-secondary hover:border-primary transition-all duration-300">
+                    View Full Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience / About Teaser -->
+    <section class="py-32 bg-secondary relative overflow-hidden">
+        <!-- Background decorative blob -->
+        <div
+            class="absolute top-1/2 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 -translate-x-1/2 pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="relative animate-on-scroll">
+                    <div
+                        class="relative z-10 glass-card p-4 rounded-sm transform rotate-2 hover:rotate-0 transition-transform duration-700">
+                        <img src="assets/images/image 1.webp"
+                            class="w-full grayscale-[20%]">
+                    </div>
+                    <div class="absolute top-10 -right-10 w-full h-full border border-primary/20 -z-10 hidden lg:block">
+                    </div>
+                </div>
+
+                <div class="animate-on-scroll">
+                    <span class="text-primary font-bold uppercase tracking-[0.2em] text-xs mb-4 block">The
+                        Ambiance</span>
+                    <h2 class="text-5xl md:text-6xl font-serif font-bold text-white mb-8 leading-tight">
+                        Modern Luxury, <br>
+                        <span class="text-gray-500 italic">Warm Hospitality</span>
+                    </h2>
+                    <p class="text-gray-400 leading-relaxed mb-10 font-light text-lg">
+                        Dining at Arcadia is an immersive experience. From our carefully curated playlist to the bespoke
+                        furniture, every detail is designed to transport you to a world of comfort and sophistication.
+                    </p>
+
+                    <div class="flex gap-12 border-t border-white/10 pt-8">
+                        <div>
+                            <h4 class="text-4xl font-serif text-primary">4.8</h4>
+                            <p class="text-xs uppercase tracking-widest text-gray-500 mt-2">Google Rating</p>
+                        </div>
+                        <div>
+                            <h4 class="text-4xl font-serif text-primary">2k+</h4>
+                            <p class="text-xs uppercase tracking-widest text-gray-500 mt-2">Happy Guests</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <a href="about.html"
+                            class="text-white hover:text-primary transition-colors inline-flex items-center gap-2 group">
+                            <span class="uppercase tracking-widest text-sm font-bold">Our Story</span>
+                            <div class="w-8 h-[1px] bg-white group-hover:bg-primary transition-colors"></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Grid -->
+    <section class="bg-[#0f0f0f] py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center animate-on-scroll">
+                <div class="p-8 border border-white/5 hover:border-primary/30 transition-colors duration-500 group">
+                    <h3 class="font-serif text-2xl mb-4 text-white group-hover:text-primary transition-colors">Hours
+                    </h3>
+                    <p class="font-light text-gray-400">Open Daily</p>
+                    <p class="text-xl mt-2 text-white">8:00 AM - 10:00 PM</p>
+                </div>
+                <div class="p-8 border border-white/5 hover:border-primary/30 transition-colors duration-500 group">
+                    <h3 class="font-serif text-2xl mb-4 text-white group-hover:text-primary transition-colors">Location
+                    </h3>
+                    <p class="font-light text-gray-400">Battaramulla</p>
+                    <p class="text-xl mt-2 text-white">Wickramasinghapura Rd</p>
+                </div>
+                <div class="p-8 border border-white/5 hover:border-primary/30 transition-colors duration-500 group">
+                    <h3 class="font-serif text-2xl mb-4 text-white group-hover:text-primary transition-colors">Contact
+                    </h3>
+                    <p class="font-light text-gray-400">Reservations</p>
+                    <a href="tel:0112576797"
+                        class="text-xl mt-2 text-white hover:text-primary transition-colors block">0112 576 797</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JS -->
+    <script src="./src/js/main.js"></script>
+</body>
+
+</html>
